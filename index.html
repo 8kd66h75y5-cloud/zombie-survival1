@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Zombie Survival — Neon Frontier · Fix 2</title>
+<title>Zombie Survival — Ashlands · 3.0</title>
 <meta name="claude:search" content="Zombie Survival: a top-down zombie shooter played in the browser with touch joysticks. Fight waves, pick weapons and buffs, level up, and buy upgrades with coins. Twin-stick survival game.">
 <style>
   * {
@@ -400,6 +400,42 @@ html, body { touch-action:auto; }
 #pass .pass-track, #pass .pass-track * {touch-action:pan-x;}
 #bootNotice { position:fixed; z-index:9999; bottom: max(8px,env(safe-area-inset-bottom)); left:8px; right:8px; padding:12px; background:#162239; border:1px solid #facc15; border-radius:12px; font-size:13px; line-height:1.4; color:white; text-align:center; pointer-events:none; }
 #bootNotice[hidden] {display:none!important;}
+
+:root{--ash:#151b18;--panel:#232b25;--edge:#4d5548;--sand:#e2d4b8;--rust:#cc8851;--sage:#a5b38a}
+#startScreen,#profileScreen,#chestShop,#zombieIndex,#maps,#wardrobe,#hangar,#arsenal,#skills,#settings,#support{background:radial-gradient(ellipse at 75% 4%,#463a2c 0%,#202720 42%,#111713 88%)!important;color:var(--sand);backdrop-filter:none;-webkit-backdrop-filter:none}
+#startScreen{padding:max(12px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));justify-content:flex-start;overflow-y:auto;gap:8px;overscroll-behavior:contain}
+#startScreen>*{flex-shrink:0;width:min(100%,520px)}
+#startScreen h1{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(38px,10vw,62px);line-height:.96;letter-spacing:2px;color:var(--sand)!important;background:none;-webkit-text-fill-color:var(--sand);filter:none;text-shadow:0 3px #111713;text-align:left;margin:12px 0}
+#startScreen .chip,#profileScreen .chip,#chestShop .chip,#zombieIndex .chip,#maps .chip,#wardrobe .chip,#hangar .chip,#arsenal .chip,#skills .chip,#settings .chip{background:#242d26;border:1px solid #536050;color:#e3ddca;box-shadow:none;border-radius:8px}
+#startScreen .chip.on,#profileScreen .chip.on,#maps .chip.on,#wardrobe .chip.on,#hangar .chip.on,#arsenal .chip.on{background:#424c37;border-color:#b3b893;color:#f4e7c9}
+#startScreen .primary-btn,#wardrobe .primary-btn,#hangar .primary-btn{background:linear-gradient(110deg,#b87945,#dfab67);color:#191b16;border:1px solid #e6b278;box-shadow:0 4px 0 #65432d;border-radius:8px;text-shadow:none;letter-spacing:2px;padding:13px;font-weight:900}
+#startScreen .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:520px;margin:6px 0}
+#startScreen .grid2 .chip.menu{min-height:44px;font-size:12px;text-align:left;padding:10px 12px;letter-spacing:.7px}
+#startScreen .grid2 .chip.menu:before{content:'· ';color:var(--rust)}
+#startScreen #meta{font-size:12px;color:#c5c6a9;padding:7px 8px;border-block:1px solid #4d5548;margin:0;text-align:left}
+.ash-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:2px;color:#a9b39a}
+.ash-top .chip{min-height:36px;padding:7px 10px;font-size:11px}.ash-top #ashLevel{color:var(--rust);margin-left:7px}
+.ash-hero{position:relative;isolation:isolate;text-align:left;padding:18px 16px 21px;border:1px solid var(--edge);background:linear-gradient(135deg,#29332b,#433629);border-radius:8px;overflow:hidden}
+.ash-hero small,.ash-pagehead small{font-size:10px;letter-spacing:2px;color:var(--rust)}.ash-sub{font-size:12px;letter-spacing:3px;color:#e0a56e}.ash-city{position:absolute;inset:auto 0 0;width:100%;height:auto;z-index:-1;opacity:.85}
+.ash-pagehead{width:min(100%,520px);text-align:left;margin:0 0 9px;border-bottom:1px solid var(--edge);padding-bottom:10px}
+.ash-pagehead h1,#maps h1,#arsenal h1,#skills h1,#settings h1,#support h1{font-style:normal;background:none;color:var(--sand)!important;-webkit-text-fill-color:var(--sand);filter:none;font-size:30px;text-shadow:none;margin:4px 0 0}
+.ash-page .list,#maps .list{max-width:520px}.ash-profile-card{display:flex;align-items:center;text-align:left;gap:12px;width:min(100%,520px);background:#232b25;border:1px solid var(--edge);padding:10px;border-radius:9px}
+.ash-profile-card canvas{width:88px;height:80px;background:#17221a;border-radius:6px}.ash-profile-card>div{flex:1;min-width:0}#profileScreen #prof{width:100%;margin:0;color:var(--sand);font-size:12px}#profileScreen #claimBtn{margin:6px 0;font-size:11px}
+.ash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(100%,520px);margin:10px 0}.ash-stats div{padding:10px 3px;background:#232b25;border:1px solid var(--edge);border-radius:6px;font-size:10px;color:#a7ad95}.ash-stats b{display:block;color:var(--sand);font-size:19px}
+.ash-actions{width:min(100%,520px);display:flex;gap:7px;margin:5px 0 14px}.ash-actions button{flex:1;min-height:44px}
+.ash-section{width:min(100%,520px);text-align:left;font-size:11px;letter-spacing:2px;color:var(--rust);margin:7px 0}
+.ash-entry{border:1px solid var(--edge);border-radius:8px;background:#222a24;padding:12px;text-align:left;font-size:12px;line-height:1.55}.ash-entry strong{font-size:15px;color:var(--sand)}.ash-muted{color:#a7ae99;font-size:11px}.ash-entry p{margin:5px 0 0;font-size:12px;max-width:none;color:#b9c1aa}
+.ash-stage{width:min(100%,420px);height:245px;border:1px solid var(--edge);border-radius:12px;background:radial-gradient(ellipse at 50% 80%,#505840,#1d2720 65%);display:flex;align-items:center;justify-content:center;perspective:700px;overflow:hidden;margin:5px 0}
+.ash-stage svg{height:94%;width:100%;transform:rotateY(var(--turn,0deg));transition:transform .35s ease;filter:drop-shadow(14px 10px 6px #0006)}
+#preview{position:static;width:84px;height:84px;border:1px solid var(--edge);margin:8px auto;background:#202820}#wardrobe .pick{gap:5px}#wardrobe .pick .chip{font-size:11px;min-height:36px}
+.ash-map{padding:0!important;overflow:hidden;text-align:left!important;display:grid;grid-template-columns:115px 1fr;gap:12px;align-items:center;min-height:88px}.ash-map svg{width:115px;height:88px;background:#283228}.ash-map small{display:block;color:#aeb8a2;font-size:10px;line-height:1.4;margin-top:3px}.ash-map b{display:block;font-size:14px}.ash-map span{padding:7px 8px 7px 0}
+.ash-crate,.ash-zombie{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center}.ash-crate svg,.ash-zombie svg{width:72px;height:80px}.ash-crate button{margin:7px 4px 0 0;padding:8px;font-size:11px;min-height:36px}
+#chestCoins,#chestNotice{width:min(100%,520px);padding:8px;color:#e1c592;font-size:13px;text-align:left}.ash-zombie small{color:#aeb9a3;font-size:10px}.ash-droneparts{width:100%;padding:10px;background:#202820;border:1px solid var(--edge);border-radius:8px;margin:8px 0}.ash-droneparts .pick{margin:6px 0}
+#profileScreen,#chestShop,#zombieIndex,#maps,#wardrobe,#hangar{overscroll-behavior:contain}
+#startScreen,#startScreen *,#profileScreen,#profileScreen *,#chestShop,#chestShop *,#zombieIndex,#zombieIndex *,#maps,#maps *,#wardrobe,#wardrobe *,#hangar,#hangar *{touch-action:pan-y}
+#startScreen button,#profileScreen button,#chestShop button,#zombieIndex button,#maps button,#wardrobe button,#hangar button{touch-action:manipulation}
+@media(min-width:700px){#startScreen .grid2{grid-template-columns:repeat(4,minmax(0,1fr));max-width:680px}#startScreen>*{width:min(100%,680px)}#startScreen .ash-hero{padding:10px 18px}#startScreen h1{font-size:44px}#startScreen .grid2 .chip.menu{min-height:37px;font-size:11px}}
+@media(max-height:500px) and (orientation:landscape){#startScreen{gap:5px;padding-top:7px}#startScreen h1{font-size:31px;margin:4px 0}#startScreen .ash-hero{padding:6px 12px}#startScreen .primary-btn{padding:8px}#startScreen .grid2{margin:0}#startScreen #meta{padding:3px}#startScreen .ash-top .chip{min-height:28px}}
 </style>
 </head>
 <body>
@@ -459,11 +495,7 @@ html, body { touch-action:auto; }
 
 <!-- Start Screen -->
 <div class="overlay" id="startScreen">
-  <h1>ZOMBIE SURVIVAL</h1><small style="font-size:10px;color:#a8b7ce">NEON · FIX 2</small>
-  <canvas id="pcv" width="110" height="100"></canvas>
-  <div id="prof"></div>
-  <button class="chip on" id="claimBtn"></button>
-  <div id="meta"></div>
+  <div class="ash-top"><span>ZS / 03</span><button class="chip" id="wardrobeBtn">ПРОФИЛЬ <span id="ashLevel">01</span></button></div><div class="ash-hero"><small>ПРОТОКОЛ ВЫЖИВАНИЯ / 03</small><h1>ZOMBIE<br>SURVIVAL</h1><div class="ash-sub">A S H L A N D S</div><svg class="ash-city" viewBox="0 0 480 150" aria-hidden="true"><circle cx="380" cy="48" r="44" fill="#b78558" opacity=".55"/><path fill="#252925" d="M0 150V110H28V62H60V96H82V45H114V108H148V73H178V122H203V54H234V82H250V31H273V110H307V81H339V116H370V59H392V96H422V72H450V106H480V150Z"/><path fill="#101613" d="M0 150V133H40V110H80V132H142V109H177V141H225V120H267V137H333V113H374V140H422V114H480V150Z"/></svg></div><div id="meta"></div>
   <button class="primary-btn" id="startBtn">ИГРАТЬ</button>
   <div class="grid2">
     <button class="chip menu" id="arsenalBtn">Коллекция</button>
@@ -471,11 +503,14 @@ html, body { touch-action:auto; }
     <button class="chip menu" id="passBtn">Боевой пропуск</button>
     <button class="chip menu" id="hangarBtn">Дроны</button>
     <button class="chip menu" id="mapsBtn">Карты</button>
-    <button class="chip menu" id="wardrobeBtn">Персонаж</button>
+    <button class="chip menu" id="chestShopBtn">Снабжение</button><button class="chip menu" id="zombieIndexBtn">Индекс зомби</button>
     <button class="chip menu" id="settingsBtn">Настройки</button>
     <button class="chip menu" id="supportBtn">Поддержать</button>
   </div>
 </div>
+<div class="overlay hidden sub ash-page" id="profileScreen"><div class="ash-pagehead"><small>ЛИЧНОЕ ДЕЛО / 01</small><h1>ПРОФИЛЬ</h1></div><div class="ash-profile-card"><canvas id="pcv" width="110" height="100"></canvas><div><div id="prof"></div><button class="chip on" id="claimBtn"></button></div></div><div id="profileStats" class="ash-stats"></div><div class="ash-actions"><button class="chip on" id="customizeBtn">Экипировка</button><button class="chip" id="profileDroneBtn">Ангар дронов</button></div><div class="ash-section">ЖУРНАЛ ВЫЛАЗОК</div><div id="runHistory" class="list"></div><button class="chip back" data-back="profileScreen">← В штаб</button></div>
+<div class="overlay hidden sub ash-page" id="chestShop"><div class="ash-pagehead"><small>ЛОГИСТИКА / 02</small><h1>СНАБЖЕНИЕ</h1></div><div id="chestCoins"></div><p>Только игровые монеты. Содержимое известно заранее. После боссов выдаётся бесплатный контейнер.</p><div id="chestList" class="list"></div><div id="chestNotice" role="status"></div><button class="chip back" data-back="chestShop">← В штаб</button></div>
+<div class="overlay hidden sub ash-page" id="zombieIndex"><div class="ash-pagehead"><small>АРХИВ / 03</small><h1>ИНДЕКС ЗОМБИ</h1></div><div id="zombieList" class="list"></div><button class="chip back" data-back="zombieIndex">← В штаб</button></div>
 <div class="overlay hidden sub" id="skills">
   <h1>НАВЫКИ</h1>
   <div class="list" id="skillList"></div>
@@ -520,13 +555,13 @@ html, body { touch-action:auto; }
 </div>
 
 <div class="overlay hidden" id="wardrobe">
-  <canvas id="preview" width="140" height="140"></canvas>
+  <div class="ash-pagehead"><small>ПРОФИЛЬ / ЭКИПИРОВКА</small><h1>ГАРДЕРОБ</h1></div><div id="figureStage" class="ash-stage"></div><button id="rotateFigure" class="chip">Повернуть модель</button><canvas id="preview" width="140" height="140"></canvas><small class="ash-muted">Вид в бою · сверху</small>
   <div id="looks" style="width:100%;max-width:420px;text-align:center;color:#fff"></div>
   <button class="primary-btn" id="wardrobeDone">ГОТОВО</button>
 </div>
 
 <div class="overlay hidden" id="hangar">
-  <b id="hCoins" style="color:#ffd166;font-size:18px;margin-bottom:10px"></b>
+  <div class="ash-pagehead"><small>МАСТЕРСКАЯ / 04</small><h1>АНГАР</h1></div><b id="hCoins" style="color:#ffd166;font-size:18px;margin-bottom:10px"></b>
   <div id="tree" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
   <div id="dronePanel" style="width:100%;max-width:420px;text-align:center;margin:14px 0"></div>
   <button class="primary-btn" id="hangarDone">ГОТОВО</button>
@@ -553,7 +588,7 @@ html, body { touch-action:auto; }
   var box = document.getElementById('bootNotice');
   window.zsReport = function (message) {
     box.hidden = false;
-    box.textContent = 'Ошибка игры: ' + String(message || 'неизвестная ошибка') + '. Версия Neon Fix 2.';
+    box.textContent = 'Ошибка игры: ' + String(message || 'неизвестная ошибка') + '. Версия Ashlands 3.0.';
   };
   window.addEventListener('error', function (e) { window.zsReport(e.message || 'Ошибка скрипта'); });
   window.addEventListener('unhandledrejection', function (e) { window.zsReport(e.reason && e.reason.message || 'Ошибка операции'); });
@@ -679,7 +714,7 @@ html, body { touch-action:auto; }
   function playDeath() {
     if (performance.now() - lastDeath < 90) return;
     lastDeath = performance.now();
-    playTone(180 + Math.random() * 60, 70, 0.08, 'sine', 0.06);
+    playTone(230+Math.random()*40,120,.10,'triangle',.045);
   }
 
   document.getElementById('soundBtn').addEventListener('click', () => {
@@ -839,7 +874,7 @@ html, body { touch-action:auto; }
     screenShake = 0;
     BUFFS.filter(b => pickB.includes(b.id)).forEach(b => b.apply());
     SHOP.forEach(i => i.apply(save.up[i.id] || 0));
-    runCoins = 0; combo = 0; comboT = 0; charge = 0; rerolls = 2; corpses = []; tokens = []; crates = []; lastCrate = 0; runTok = 0; runDone = false; picks = {}; mines = []; hudT = 0; waveAge = 0; bossQueue = 0; freeze = 0; fx = []; booms = []; redFlash = 0;
+    runTime=0;runSkillLog={};runCoins = 0; combo = 0; comboT = 0; charge = 0; rerolls = 2; corpses = []; tokens = []; crates = []; lastCrate = 0; runTok = 0; runDone = false; picks = {}; mines = []; hudT = 0; waveAge = 0; bossQueue = 0; freeze = 0; fx = []; booms = []; redFlash = 0;
     save.squad.forEach(id => { if (id === 'guard') player.armor *= 0.9 - 0.03 * save.drones[id].lvl; });
     droneCd = {}; kamis = []; casings = [];
     acids = [];
@@ -939,7 +974,7 @@ html, body { touch-action:auto; }
     const b = document.getElementById('resetBtn');
     if (!armed) { armed = true; b.textContent = 'Точно? Нажми ещё раз'; return; }
     armed = false;
-    Object.assign(save, { coins: 0, best: 0, kills: 0, up: {}, wlv: {}, plv: 1, xp: 0, paid: 1, tokens: 0, vip: false, got: {}, found: ['pistol'], gskins: [], card: false, dcolor: '', drones: {}, guns: ['mg'], squad: [] });
+    Object.assign(save, { coins: 0, best: 0, kills: 0, up: {}, wlv: {}, plv: 1, xp: 0, paid: 1, tokens: 0, vip: false, got: {}, found: ['pistol'], gskins: [], card: false, dcolor: '', drones: {}, guns: ['mg'], squad: [],history:[],seen:{},modules:[],outfits:[],droneSkins:[],chestStock:{common:0,epic:0,legend:0},totalSeconds:0 });
     persist(); renderShop();
     b.textContent = 'Прогресс сброшен';
   });
@@ -1056,6 +1091,7 @@ html, body { touch-action:auto; }
   function endRun() {
     if (runDone) return;
     runDone = true;
+    recordExpedition();
     save.xp += kills * 2 + wave * 20;
     while (save.xp >= 100 + save.plv * 50) { save.xp -= 100 + save.plv * 50; save.plv++; }
     persist();
@@ -1131,7 +1167,7 @@ html, body { touch-action:auto; }
       box.appendChild(h);
       box.appendChild(grid);
     };
-    section('Готовые скины', SETS, () => false, set => { save.look = toLook(set); });
+    section('Готовые скины', SETS.concat(OUTFITS.filter(v=>save.outfits.includes(v[0]))), () => false, set => { save.look = toLook(set); });
     for (const key in PARTS) section(PARTS[key][0], PARTS[key][1], i => look()[key] === i[0], i => { look()[key] = i[0]; });
     const main = ctx;
     ctx = preview.getContext('2d');
@@ -1139,7 +1175,7 @@ html, body { touch-action:auto; }
     drawPerson({ x: 70, y: 70, r: 33 }, -Math.PI / 2, look().shirt, look().skin, false);
     ctx = main;
   }
-  document.getElementById('wardrobeBtn').addEventListener('click', () => { renderWardrobe(); wardrobe.classList.remove('hidden'); });
+  document.getElementById('wardrobeBtn').addEventListener('click', () => { renderProfile(); show('profileScreen'); });
   document.getElementById('wardrobeDone').addEventListener('click', () => wardrobe.classList.add('hidden'));
 
   const DRONES = {
@@ -1190,14 +1226,14 @@ html, body { touch-action:auto; }
       const q = dronePos(i);
       if (id === 'fpv') {
         if (!zombies.length) return;
-        droneCd[id] = (type.cd - d.lvl * 0.4) * (1 - player.dRate * 0.12);
-        for (let n = d.lvl >= 3 ? 2 : 1; n > 0; n--) kamis.push({ x: q.x, y: q.y, z: zombies[Math.floor(Math.random() * zombies.length)], life: 2.5, dmg: type.dmg * (1 + (d.lvl - 1) * 0.3) * (1 + player.dDmg * 0.25) * player.dmgMult });
+        droneCd[id] = (type.cd - d.lvl * 0.4) * (1 - player.dRate * 0.12)*moduleStats(d).cd;
+        for (let n = d.lvl >= 3 ? 2 : 1; n > 0; n--) kamis.push({ x: q.x, y: q.y, z: zombies[Math.floor(Math.random() * zombies.length)], life: 2.5, dmg: type.dmg*moduleStats(d).dmg * (1 + (d.lvl - 1) * 0.3) * (1 + player.dDmg * 0.25) * player.dmgMult });
         return;
       }
-      const targets = zombies.map(z => [Math.hypot(z.x - q.x, z.y - q.y), z]).filter(t => t[0] < 360).sort((a, b) => a[0] - b[0]).map(t => t[1]);
+      const targets = zombies.map(z => [Math.hypot(z.x - q.x, z.y - q.y), z]).filter(t => t[0] < 360*moduleStats(d).range).sort((a, b) => a[0] - b[0]).map(t => t[1]);
       if (!targets.length) return;
-      droneCd[id] = type.cd * gun.cd * (1 - player.dRate * 0.12);
-      const dmg = type.dmg * gun.dmg * (1 + (d.lvl - 1) * 0.3) * (1 + player.dDmg * 0.25) * player.dmgMult;
+      droneCd[id] = type.cd * gun.cd * (1 - player.dRate * 0.12)*moduleStats(d).cd;
+      const dmg = type.dmg * gun.dmg*moduleStats(d).dmg * (1 + (d.lvl - 1) * 0.3) * (1 + player.dDmg * 0.25) * player.dmgMult;
       const many = d.w === 'laser' ? 3 : d.w === 'tesla' ? 5 : 1;
       for (const z of targets.slice(0, many)) {
         fx.push({ x: z.x, y: z.y, fx: q.x, fy: q.y, t: 0.12, max: 0.12, color: gun.color, line: true });
@@ -1266,22 +1302,14 @@ html, body { touch-action:auto; }
     }
     row('').textContent = 'Цвет';
     const colors = row('pick');
-    for (const [c, name] of COLORS) button(colors, name, d.c === c ? 'on' : '', () => { d.c = c; }).style.borderBottom = '8px solid ' + c;
+    for (const [c, name] of COLORS.concat(save.droneSkins)) button(colors, name, d.c === c ? 'on' : '', () => { d.c = c; }).style.borderBottom = '8px solid ' + c;
   }
   document.getElementById('hangarBtn').addEventListener('click', () => { renderHangar(); hangar.classList.remove('hidden'); });
   document.getElementById('hangarDone').addEventListener('click', () => { hangar.classList.add('hidden'); renderShop(); });
 
   const GS = [['#ffd60a', 'Золото'], ['#ff4d9d', 'Неон'], ['#00f5d4', 'Лёд'], ['#e63946', 'Алый']];
-  const reward = (i, vip) => {
-    if (vip ? i === 10 : i === 20) return ['L'];
-    if(vip&&i===2)return ['g','#ff78c4','Розовый неон'];
-    if(!vip&&i===3)return ['g','#6ee7b7','Изумруд'];
-    if(vip&&i===3)return ['d','#38bdf8','Лазурный дрон'];
-    if (i % 5 === 0) return ['g', ...GS[(i / 5 - 1 + (vip ? 2 : 0)) % 4]];
-    if (i % 7 === 0 || (vip && i % 4 === 0)) return ['d', ['#f59e0b', '#ef4444', '#a855f7', '#22c55e', '#f8fafc'][i % 5], 'Окрас дрона №' + i];
-    return ['c', (vip ? 100 : 40) + i * (vip ? 20 : 10)];
-  };
-  const label = r => r[0] === 'c' ? '🪙 ' + r[1] : r[0] === 'g' ? 'Скин: ' + r[2] : r[0] === 'd' ? r[2] : '★ Легенд. карта';
+  const reward=(i,vip)=>(vip?ASH_VIP:ASH_FREE)[i-1];
+  const label=r=>r[0]==='c'?'Монеты · '+r[1]:r[0]==='g'?'Скин: '+r[2]:r[0]==='d'?r[2]:r[0]==='L'?'★ Карта: Осколки':r[0]==='o'?'Костюм: '+r[1]:r[0]==='m'?'Модуль: '+MODULES[r[1]].name:'Контейнер '+CHESTS[r[1]].name+' ×'+r[2];
   const need = i => i * (12 + i);
   function renderPass() {
     const box = document.getElementById('passList'), old = box.querySelector('.pass-track');
@@ -1298,9 +1326,9 @@ html, body { touch-action:auto; }
         const r=reward(i,vip),key=(vip?'v':'f')+i,open=i<=lv&&(!vip||save.vip),got=!!save.got[key];
         const b=document.createElement('button');b.className='pass-reward '+(vip?'vip ':'')+(got?'claimed':open?'ready':'locked');
         const art={c:'◉',g:'◆',d:'✦',L:'★'}[r[0]];
-        const artPaths={c:'<circle cx="24" cy="24" r="17" fill="currentColor" stroke="#fff4bd" stroke-width="2"/><circle cx="24" cy="24" r="12" fill="none" stroke="#8e5a19" stroke-width="2"/><path d="M24 13L27 21L35 24L27 27L24 35L21 27L13 24L21 21Z" fill="#fff3b0"/>',g:'<path d="M24 3L44 24L24 45L4 24Z" fill="currentColor" stroke="white" stroke-width="2"/><path d="M24 3L24 24L4 24Z" fill="#fff" opacity=".45"/><path d="M24 24L44 24L24 45Z" fill="#111827" opacity=".3"/>',d:'<path d="M12 12L36 36M36 12L12 36" stroke="currentColor" stroke-width="5"/><circle cx="10" cy="10" r="7" fill="none" stroke="#c4f1ff" stroke-width="2"/><circle cx="38" cy="10" r="7" fill="none" stroke="#c4f1ff" stroke-width="2"/><circle cx="10" cy="38" r="7" fill="none" stroke="#c4f1ff" stroke-width="2"/><circle cx="38" cy="38" r="7" fill="none" stroke="#c4f1ff" stroke-width="2"/><rect x="15" y="15" width="18" height="18" rx="5" fill="currentColor" stroke="white"/>',L:'<rect x="9" y="3" width="30" height="42" rx="5" fill="#59358d" stroke="currentColor" stroke-width="2"/><path d="M24 9L28 19L39 19L30 26L34 38L24 31L14 38L18 26L9 19L20 19Z" fill="currentColor"/>'};
-        b.innerHTML=`<span class="lane">${vip?'VIP':'FREE'}</span><span class="reward-art" style="color:${r[0]==='g'||r[0]==='d'?r[1]:r[0]==='L'?'#f0abfc':'#ffd166'}"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">${artPaths[r[0]]}</svg></span><span>${label(r)}</span><span class="reward-status">${got?'✓ ПОЛУЧЕНО':open?'ЗАБРАТЬ':vip&&!save.vip?'🔒 VIP':'🔒 УРОВЕНЬ '+i}</span>`;
-        b.onclick=()=>{if(!open||got)return;save.got[key]=true;if(r[0]==='c')save.coins+=r[1];if(r[0]==='g'&&!save.gskins.some(g=>g[0]===r[1]))save.gskins.push([r[1],r[2]]);if(r[0]==='d'){save.dcolor=r[1];for(const id in save.drones)save.drones[id].c=r[1];}if(r[0]==='L')save.card=true;persist();renderPass();};
+        const artPaths={o:'<path d="M16 8L5 16L10 28L16 24V43H32V24L38 28L43 16L32 8L24 15Z" fill="currentColor" stroke="white" stroke-width="2"/>',m:'<path d="M10 10H38V38H10Z" fill="currentColor" stroke="white" stroke-width="2"/><path d="M16 24H32M24 16V32" stroke="#26332a" stroke-width="4"/>',x:'<path d="M4 13H44V40H4Z M4 22H44 M19 22V31H29V22" fill="none" stroke="currentColor" stroke-width="4"/>',c:'<circle cx="24" cy="24" r="17" fill="currentColor" stroke="#fff4bd" stroke-width="2"/><circle cx="24" cy="24" r="12" fill="none" stroke="#8e5a19" stroke-width="2"/><path d="M24 13L27 21L35 24L27 27L24 35L21 27L13 24L21 21Z" fill="#fff3b0"/>',g:'<path d="M24 3L44 24L24 45L4 24Z" fill="currentColor" stroke="white" stroke-width="2"/><path d="M24 3L24 24L4 24Z" fill="#fff" opacity=".45"/><path d="M24 24L44 24L24 45Z" fill="#111827" opacity=".3"/>',d:'<path d="M12 12L36 36M36 12L12 36" stroke="currentColor" stroke-width="5"/><circle cx="10" cy="10" r="7" fill="none" stroke="#c4f1ff" stroke-width="2"/><circle cx="38" cy="10" r="7" fill="none" stroke="#c4f1ff" stroke-width="2"/><circle cx="10" cy="38" r="7" fill="none" stroke="#c4f1ff" stroke-width="2"/><circle cx="38" cy="38" r="7" fill="none" stroke="#c4f1ff" stroke-width="2"/><rect x="15" y="15" width="18" height="18" rx="5" fill="currentColor" stroke="white"/>',L:'<rect x="9" y="3" width="30" height="42" rx="5" fill="#59358d" stroke="currentColor" stroke-width="2"/><path d="M24 9L28 19L39 19L30 26L34 38L24 31L14 38L18 26L9 19L20 19Z" fill="currentColor"/>'};
+        b.innerHTML=`<span class="lane">${vip?'VIP':'FREE'}</span><span class="reward-art" style="color:${r[0]==='g'||r[0]==='d'?r[1]:r[0]==='L'?'#f0abfc':r[0]==='o'?'#c9b896':r[0]==='m'?'#80d4c3':'#ffd166'}"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">${artPaths[r[0]]}</svg></span><span>${label(r)}</span><span class="reward-status">${got?'✓ ПОЛУЧЕНО':open?'ЗАБРАТЬ':vip&&!save.vip?'🔒 VIP':'🔒 УРОВЕНЬ '+i}</span>`;
+        b.onclick=()=>{if(!open||got)return;save.got[key]=true;grantPassReward(r);persist();renderPass();};
         col.append(b);
       }track.append(col);
     }
@@ -1562,13 +1590,17 @@ html, body { touch-action:auto; }
     const T = {
       walker: [15, 32, 68, 10, 10, '#5f7d4f'], runner: [13, 24, 126, 8, 12, '#d97706'], tank: [19, 120, 48, 18, 30, '#475569'],
       spitter: [15, 45, 68, 8, 22, '#65a30d'], bomber: [16, 40, 100, 26, 24, '#c2410c'], armor: [18, 150, 62, 16, 30, '#94a3b8'],
-      ghost: [14, 40, 115, 10, 26, '#38bdf8'], necro: [17, 110, 52, 12, 45, '#7c3aed']
+      ghost: [14, 40, 115, 10, 26, '#38bdf8'], necro: [17, 110, 52, 12, 45, '#7c3aed'], husk:[16,72,48,13,18,'#b29b6e'], crawler:[11,27,105,7,15,'#99aa7c'], sentinel:[18,135,54,14,32,'#698b8e'], howler:[15,68,76,11,34,'#bd8aad']
     };
     const u = Math.random();
     let zkind = 'walker';
     if (wave >= 4 && u < Math.min(0.22, 0.1 + (wave - 4) * 0.05)) zkind = 'runner';
     else if (wave >= 7 && u > 0.88) zkind = 'tank';
     else if (wave >= 10 && u > 0.66) zkind = ['spitter', 'bomber', 'armor', 'ghost', 'necro'][Math.floor(Math.random() * (wave >= 13 ? 5 : 3))];
+    if(wave>=6&&zkind==='walker'&&Math.random()<.14)zkind='husk';
+    if(wave>=8&&zkind==='walker'&&Math.random()<.12)zkind='crawler';
+    if(wave>=14&&zkind==='walker'&&Math.random()<.15)zkind='sentinel';
+    if(wave>=17&&zkind==='walker'&&Math.random()<.12)zkind='howler';
     const [r, hp, speed, dmg, xp, color] = T[zkind];
     Object.assign(z, { type: zkind, r, hp, speed, dmg, xp, score: xp * 10, color, elite: false });
     if (wave >= 10 && Math.random() < 0.04) Object.assign(z, { elite: true, r: r + 3, hp: hp * 2.5, dmg: dmg * 1.3, xp: xp * 3 });
@@ -1582,7 +1614,7 @@ html, body { touch-action:auto; }
     z.speed *= (bloodMoon() ? 1.1 : 1) * (1 + Math.min(0.15, wave * 0.008));
     z.maxHp = z.hp;
     z.born = 0.7;
-    zombies.push(z);
+    zombies.push(z);save.seen[z.type]=true;
   }
 
   function burst(x, y, color, n) {
@@ -1591,12 +1623,13 @@ html, body { touch-action:auto; }
   function hurt(j, dmg) {
     const z = zombies[j];
     if (!z) return;
-    z.hp -= dmg;
+    z.hp-=dmg*(z.type==='sentinel'?.78:1);
     z.hitFlash = 0.09;
     floatTexts.push({ x: z.x, y: z.y - z.r, text: Math.round(dmg), life: 0.45, color: '#fff' });
     burst(z.x, z.y, z.color, 2);
     if (z.hp > 0) return;
     playDeath();
+    if(z.type==='boss'){addChest(wave>=30?'legend':wave>=20?'epic':'common');persist();showBanner('КОНТЕЙНЕР В СНАБЖЕНИИ',1800);}else if(z.elite&&Math.random()<.08){addChest('common');persist();}
     combo++; comboT = 2.5;
     charge = Math.min(30, charge + 1);
     save.kills++;
@@ -1759,7 +1792,7 @@ html, body { touch-action:auto; }
     ctx.globalAlpha = 1;
   }
 
-  function drawFpv(x, y, ang, color, k, warhead, h = 0) {
+  function drawFpv(x,y,ang,color,k,warhead,h=0,config=null) {
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     ctx.beginPath(); ctx.ellipse(x + 9, y + 16 + h, 15 * k, 9 * k, 0, 0, Math.PI * 2); ctx.fill();
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(k, k); ctx.lineCap = 'round';
@@ -1771,12 +1804,13 @@ html, body { touch-action:auto; }
       dot(a, b, 9, 'rgba(200,210,220,0.18)');
       ctx.strokeStyle = 'rgba(230,235,240,0.7)'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(a - Math.cos(spin) * 9, b - Math.sin(spin) * 9); ctx.lineTo(a + Math.cos(spin) * 9, b + Math.sin(spin) * 9); ctx.stroke();
-      dot(a, b, 3, '#8b939b');
+      dot(a,b,3,config&&config.parts&&config.parts.rotor!=='standard'?'#e5b46d':'#8b939b');
     }
     ctx.fillStyle = '#23272b'; ctx.fillRect(-9, -5.5, 18, 11);
     ctx.fillStyle = color; ctx.fillRect(-8, -4, 11, 8);
     ctx.fillStyle = '#111'; ctx.fillRect(-4, -5.5, 2.5, 11);
     dot(9, 0, 3.5, '#000'); dot(10, 0, 1.5, '#4cc9f0');
+    if(config&&config.parts&&config.parts.core!=='standard')dot(-3,0,2.4,'#a8e7af');
     if (warhead) { ctx.fillStyle = '#4b5320'; ctx.fillRect(10, -2.5, 9, 5); dot(19, 0, 2.5, '#6b705c'); }
     if (performance.now() % 600 < 300) dot(-10, 0, 1.8, '#ff1744');
     ctx.restore();
@@ -1893,7 +1927,7 @@ html, body { touch-action:auto; }
 
   function openLevelUp() {
     state = 'levelup';
-    playTone(440, 880, 0.25, 'triangle', 0.1);
+    playTone(330,490,.15,'sine',.08);playTone(550,740,.28,'triangle',.06);
     const pool = [
       { icon: '❤️', title: 'Живучесть', desc: '+25 макс. HP и полное лечение 40%', apply: () => { player.maxHp += 25; player.hp = Math.min(player.maxHp, player.hp + player.maxHp * 0.4); } },
       { icon: '💥', title: 'Калибр', desc: '+20% к урону всего оружия', apply: () => { player.dmgMult *= 1.2; } },
@@ -1973,8 +2007,7 @@ html, body { touch-action:auto; }
     // Shuffle and pick 3
     player.lv = player.lv || {};
     for (let i = pool.length - 1; i >= 0; i--) if (player.lv[pool[i].title] >= 5) pool.splice(i, 1);
-    pool.sort(() => Math.random() - 0.5);
-    const choices = pool.slice(0, 3);
+    const choices=chooseUpgrades(pool);
     upgradeCards.innerHTML = '';
     for (const c of choices) {
       const el = document.createElement('div');
@@ -1989,12 +2022,12 @@ html, body { touch-action:auto; }
       el.style.background = `linear-gradient(${color}55, #0b0f17 70%)`;
       const branch = BRANCH[branchOf(c.title)];
       const tag = branch ? `<div style="font:900 9px sans-serif;color:${branch[1]}">${branch[0]} · ${picks[branchOf(c.title)] || 0}/4</div>` : '';
-      const effect = effectText(c, tier + 1);
+      const effect=basic?effectText(c,tier+1):'';
       el.innerHTML = tag + `<svg viewBox="0 0 48 48" style="background:${color};border-radius:50%;padding:7px;stroke:#0b0f17"><path d="${c.art || ART[c.title]}"/></svg><div class="card-title">${c.title}</div><div class="card-desc">${c.desc}</div><div style="font:900 9px sans-serif;margin-top:5px;color:${color}">${label}</div>` + (effect ? `<div class="effect">${effect}</div>` : '');
       el.addEventListener('click', () => {
         if (state !== 'levelup') return;
         for (let n = 0; n <= tier; n++) c.apply();
-        addPick(c.title);
+        addPick(c.title);const logKey=c.title.replace(/ ур\.\d+$/,'');runSkillLog[logKey]=(runSkillLog[logKey]||0)+tier+1;
         if (basic) player.lv[c.title] = have + tier + 1;
         player.pending--;
         levelUpScreen.classList.add('hidden');
@@ -2078,7 +2111,7 @@ html, body { touch-action:auto; }
     else opts.push(['#38bdf8','◆','Усиление арсенала','+15% игрового урона',()=>player.dmgMult*=1.15]);
     const specials=[['pulse','Импульс'],['prism','Призма'],['shur','Сюрикены'],['drone','Дрон'],['bolt','Молния'],['shield','Щит']].filter(([key])=>player[key]<5);
     const special=specials[Math.floor(Math.random()*specials.length)];
-    opts.push(['#fbbf24','★',special?special[1]+' +1':'Редкая энергия',special?'Редкий навык · уровень '+(player[special[0]]+1)+'/5':'+20% игрового урона',()=>{if(special)player[special[0]]++;else player.dmgMult*=1.2;}]);
+    opts.push(['#fbbf24','★',special?special[1]+' +1':'Редкая энергия',special?'Редкий навык · уровень '+(player[special[0]]+1)+'/5':'+20% игрового урона',()=>{if(special){player[special[0]]++;runSkillLog[special[1]]=(runSkillLog[special[1]]||0)+1;}else player.dmgMult*=1.2;}]);
     const xp=Math.round(player.xpNext*0.85+wave*8);opts.push(['#c084fc','◇','Кристаллы опыта','+'+xp+' опыта',()=>gainXp(xp)]);
     cards.innerHTML='';for(const [color,icon,title,desc,apply] of opts){const b=document.createElement('button');b.className='loot-card';b.style.setProperty('--tone',color);b.innerHTML=`<i>${icon}</i><strong>${title}</strong><span>${desc}</span>`;b.onclick=()=>{if(state!=='loot')return;apply();overlay.classList.add('hidden');state='playing';updateHUD();showBanner('ТРОФЕЙ: '+title,1400);};cards.append(b);}overlay.classList.remove('hidden');
   }
@@ -2091,7 +2124,7 @@ html, body { touch-action:auto; }
     waveCooldown = 0; waveAge = 0; spawnTimer = 0;
     if (wave % 10 === 0) bossQueue++;
     showBanner(wave % 10 === 0 ? `☠ БОСС · ВОЛНА ${wave}` : bloodMoon() ? `КРОВАВАЯ ЛУНА · ВОЛНА ${wave}` : `ВОЛНА ${wave}`, 1600);
-    playTone(300, 520, 0.28, 'triangle', 0.09);
+    playTone(175,260,.14,'triangle',.07);playTone(300,440,.34,'sine',.08);
   }
 
   function updateHUD() {
@@ -2112,6 +2145,7 @@ html, body { touch-action:auto; }
   // Main Update Loop
   function update(dt) {
     if (state !== 'playing') return;
+    runTime+=dt/(save.set.speed||1);
 
     if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 18);
     if (player.invuln > 0) player.invuln -= dt;
@@ -2243,10 +2277,11 @@ html, body { touch-action:auto; }
       const dx = player.x - z.x;
       const dy = player.y - z.y;
       const d = Math.hypot(dx, dy) || 1;
+      if(z.type==='howler'&&freeze<=0){z.call=(z.call||4)-dt;if(z.call<=0){z.call=5;for(const other of zombies){if(other!==z&&Math.hypot(other.x-z.x,other.y-z.y)<150)other.haste=1.6;}fx.push({x:z.x,y:z.y,r:150,t:.4,max:.4,color:z.color,ring:true});}}z.haste=Math.max(0,(z.haste||0)-dt);
       const hold = z.type === 'spitter' && d < 260;
       if (!hold) { if (z.born > 0) z.born -= dt;
       if (z.frozen > 0) z.frozen -= dt;
-      const sp = (freeze > 0 || z.born > 0 || z.frozen > 0 ? 0 : z.rush > 0 ? 3.5 : 1) * z.speed * (z.slow > 0 ? 1 - 0.15 * Math.max(player.frost, z.cryo ? 3 : 0) : 1) * dt; z.x += (dx / d) * sp; z.y += (dy / d) * sp; }
+      const sp = (freeze > 0 || z.born > 0 || z.frozen > 0 ? 0 : z.rush > 0 ? 3.5 : 1) * z.speed * (z.haste>0?1.18:1) * (z.slow > 0 ? 1 - 0.15 * Math.max(player.frost, z.cryo ? 3 : 0) : 1) * dt; z.x += (dx / d) * sp; z.y += (dy / d) * sp; }
       z.check = (z.check || 0) + dt;
       if (z.check > 2) {
         if (z.last - d < 25 && d > 300) z.ghost = 2.5;
@@ -2551,7 +2586,8 @@ html, body { touch-action:auto; }
       if (z.type === 'ghost') ctx.globalAlpha = 0.55;
       drawPerson(z, Math.atan2(player.y - z.y, player.x - z.x), z.hitFlash > 0 ? '#fff' : z.color, z.hitFlash > 0 ? '#fff' : '#9bc18a', true);
       ctx.globalAlpha = 1;
-      if (z.type === 'armor' || z.type === 'boss') {
+      if(['husk','crawler','sentinel','howler'].includes(z.type)){ctx.strokeStyle=z.color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(z.x,z.y,z.r+4,0,Math.PI*2);ctx.stroke();}
+      if (z.type === 'armor' || z.type === 'boss' || z.type==='sentinel') {
         ctx.fillStyle = z.type === 'boss' ? '#ffd60a' : '#adb5bd';
         ctx.beginPath(); ctx.arc(z.x, z.y, z.r * 0.55, 0, Math.PI * 2); ctx.fill();
       }
@@ -2688,7 +2724,7 @@ html, body { touch-action:auto; }
 
     if (player) save.squad.forEach((id, i) => {
       const d = save.drones[id], q = dronePos(i), r = id === 'titan' ? 13 : 9;
-      drawFpv(q.x, q.y, player.angle, d.c, r / 10, false);
+      drawFpv(q.x,q.y,player.angle,d.c,r/10*(d.parts&&d.parts.frame!=='standard'?1.12:1),false,0,d);
     });
 
     for (const k of kamis) {
@@ -2775,6 +2811,64 @@ html, body { touch-action:auto; }
     draw();
     requestAnimationFrame(loop);
   }
+
+  const MODULES={
+    alloy:{slot:'rotor',name:'Сплав',cd:.90,dmg:1,range:1},cyclone:{slot:'rotor',name:'Циклон',cd:.80,dmg:1,range:1},silent:{slot:'rotor',name:'Тихий ход',cd:.87,dmg:1,range:1.08},
+    reinforced:{slot:'frame',name:'Усиленная рама',cd:1,dmg:1.12,range:1},carbon:{slot:'frame',name:'Карбон',cd:1,dmg:1.20,range:1},titanFrame:{slot:'frame',name:'Титановая рама',cd:1,dmg:1.26,range:1},
+    pulseCore:{slot:'core',name:'Импульс',cd:1,dmg:1,range:1.15},fusion:{slot:'core',name:'Реактор',cd:1,dmg:1.12,range:1.25},solar:{slot:'core',name:'Солнечное ядро',cd:1,dmg:1.16,range:1.18}
+  };
+  const CHESTS={common:{name:'Обычный',price:180,color:'#9ca88a',items:['alloy','pulseCore'],refund:25},epic:{name:'Эпический',price:480,color:'#b9a2d4',items:['reinforced','cyclone'],refund:70},legend:{name:'Легендарный',price:950,color:'#e6b16d',items:['titanFrame','fusion'],refund:130}};
+  const OUTFITS=[['Следопыт','cap mask pack','#647255 #343e33 #292e28 #7e8d70 #c68642'],['Пепельный','helmet mask cape','#8c8a83 #454a45 #282d28 #c9c4b8 #ffdbac'],['Кочевник','cowboy shades pack','#b68b61 #64513b #4d392f #c2a678 #8d5524'],['Полярник','phones visor pack','#c9dde0 #3c5262 #34414d #72a8ba #f1c27d'],['Архивариус','wizard shades cape','#564b69 #373c45 #282a30 #9e85b6 #f1c27d'],['Командир','helmet visor jet','#3b4940 #b48b52 #282e26 #dfc18d #c68642']];
+  const ASH_FREE=[['c',40],['g','#70876a','Мох'],['d','#8d9d7e','Дрон: Полынь'],['x','common',1],['o','Следопыт'],['c',95],['m','silent'],['g','#c39969','Песок'],['d','#8c7060','Дрон: Глина'],['x','common',2],['o','Пепельный'],['c',160],['g','#8299a2','Дым'],['d','#607d83','Дрон: Туман'],['m','carbon'],['x','epic',1],['c',240],['o','Кочевник'],['g','#d6c3a1','Кость'],['L']];
+  const ASH_VIP=[['c',150],['g','#b66949','Ржавчина'],['d','#a7675d','Дрон: Закат'],['o','Полярник'],['x','epic',2],['m','solar'],['g','#c3a4b9','Сумерки'],['c',270],['d','#a0bcb2','Дрон: Лишайник'],['x','legend',1],['g','#d6bd69','Латунь'],['o','Архивариус'],['d','#9092c1','Дрон: Иней'],['c',380],['x','common',3],['g','#a4b5c5','Титан'],['d','#c3a66e','Дрон: Солнце'],['x','epic',3],['c',640],['o','Командир']];
+  const CATALOG=[['walker','Бродяга',1,'#5f7d4f','Обычный медленный противник.'],['runner','Бегун',4,'#d97706','Быстрый, но менее выносливый.'],['husk','Пустошник',6,'#b29b6e','Медленный, повышенный запас здоровья.'],['tank','Тяжеловес',7,'#475569','Большой запас здоровья, низкая скорость.'],['crawler','Ползун',8,'#99aa7c','Маленький и проворный.'],['spitter','Плевун',10,'#65a30d','Держит дистанцию.'],['bomber','Подрывник',10,'#c2410c','Опасен вблизи.'],['armor','Бронированный',10,'#94a3b8','Много здоровья.'],['ghost','Призрак',13,'#38bdf8','Полупрозрачный быстрый противник.'],['necro','Некромант',13,'#7c3aed','Призывает помощников.'],['sentinel','Страж',14,'#698b8e','Получает на 22% меньше игрового урона.'],['howler','Вестник',17,'#bd8aad','Периодически ускоряет соседних врагов.'],['boss','Боссы',10,'#c79062','Особые враги на каждой десятой волне.']];
+  let runTime=0,runSkillLog={},figureAngle=0;
+  save.history=Array.isArray(save.history)?save.history.filter(v=>plain(v)).slice(0,30):[];
+  save.totalSeconds=int(save.totalSeconds,0,1e9,0);
+  save.seen=plain(save.seen)?save.seen:{};
+  save.modules=Array.isArray(save.modules)?[...new Set(save.modules.filter(k=>MODULES[k]))]:[];
+  save.outfits=Array.isArray(save.outfits)?[...new Set(save.outfits.filter(k=>OUTFITS.some(v=>v[0]===k)))]:[];
+  save.droneSkins=Array.isArray(save.droneSkins)?save.droneSkins.filter(v=>Array.isArray(v)&&/^#[0-9a-f]{6}$/i.test(v[0])&&typeof v[1]==='string'):[];
+  save.chestStock=plain(save.chestStock)?save.chestStock:{};
+  for(const k in CHESTS)save.chestStock[k]=int(save.chestStock[k],0,999,0);
+  function cleanParts(d){if(!plain(d.parts))d.parts={};for(const slot of ['rotor','frame','core']){const k=d.parts[slot];if(k!=='standard'&&(!save.modules.includes(k)||!MODULES[k]||MODULES[k].slot!==slot))d.parts[slot]='standard';}return d.parts;}
+  for(const k in save.drones)cleanParts(save.drones[k]);
+  function moduleStats(d){const out={cd:1,dmg:1,range:1};if(!d)return out;for(const key of Object.values(cleanParts(d))){const m=MODULES[key];if(m){out.cd*=m.cd;out.dmg*=m.dmg;out.range*=m.range;}}return out;}
+  function addChest(k){if(CHESTS[k])save.chestStock[k]=Math.min(999,(save.chestStock[k]||0)+1);}
+  function grantModule(k,refund=40){if(!MODULES[k])return false;if(save.modules.includes(k)){save.coins+=refund;return false;}save.modules.push(k);return true;}
+  function grantPassReward(r){if(r[0]==='c')save.coins+=r[1];else if(r[0]==='g'){if(!save.gskins.some(g=>g[0]===r[1]))save.gskins.push([r[1],r[2]]);else save.coins+=50;}else if(r[0]==='d'){if(!save.droneSkins.some(g=>g[0]===r[1]))save.droneSkins.push([r[1],r[2]]);save.dcolor=r[1];}else if(r[0]==='L')save.card=true;else if(r[0]==='o'&&!save.outfits.includes(r[1]))save.outfits.push(r[1]);else if(r[0]==='m')grantModule(r[1]);else if(r[0]==='x')for(let j=0;j<r[2];j++)addChest(r[1]);}
+  const SKILL_KEYS={'Сюрикены':'shur','Яд. лужа':'pool','Импульс':'pulse','Призма':'prism','Лёд':'frost','Поджог':'burn','Молния':'bolt','Дрон':'drone','Шипы':'thorns','Детонация':'corpse','Жадность':'greed','Калибр дронов':'dDmg','Разгон дронов':'dRate','Энергощит':'shield','Мины':'mines','Рикошет':'rico','Ярость':'rage','Охотник':'hunter','Учёный':'scholar','Взрывная волна':'nova'};
+  function chooseUpgrades(pool){for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}const offer=player.skillOffer||(player.skillOffer={});const key=c=>c.title.replace(/ ур\.\d+$/,'');const active=pool.filter(c=>{const k=SKILL_KEYS[key(c)];return k&&player[k]>0&&player[k]<5;});active.sort((a,b)=>(offer[key(a)]||0)-(offer[key(b)]||0));const selected=active.slice(0,Math.min(2,active.length));for(const c of selected)offer[key(c)]=(offer[key(c)]||0)+1;for(const c of pool)if(selected.length<3&&!selected.includes(c))selected.push(c);if(!selected.length)selected.push({title:'Передышка',desc:'Восстановить 25% здоровья',icon:'+',apply:()=>{player.hp=Math.min(player.maxHp,player.hp+player.maxHp*.25);}});return selected;}
+  const timeLabel=t=>{t=Math.max(0,Math.floor(Number(t)||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+  function recordExpedition(){const skills=Object.entries(runSkillLog).map(([name,n])=>name+' ×'+n);for(const [name,key] of Object.entries(SKILL_KEYS))if(player[key]>0&&!skills.some(s=>s.startsWith(name+' ×')))skills.push(name+' ×'+player[key]);save.history.unshift({at:Date.now(),seconds:Math.round(runTime),wave,kills,score,map:save.map,skills,weapons:weapons.map(w=>w.name)});save.history=save.history.slice(0,30);save.totalSeconds+=Math.round(runTime);}
+  function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+  function buttonAt(parent,txt,fn,cls='chip'){const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);parent.appendChild(b);return b;}
+  function textAt(parent,tag,txt,cls=''){const n=el(tag,cls,txt);parent.appendChild(n);return n;}
+  const oldProfile=renderProfile;renderProfile=function(){oldProfile();document.getElementById('ashLevel').textContent=String(save.plv).padStart(2,'0');const stats=document.getElementById('profileStats');stats.replaceChildren();for(const [n,t] of [[save.best,'РЕКОРД ВОЛНЫ'],[save.kills,'ПОБЕЖДЕНО'],[timeLabel(save.totalSeconds),'В ИГРЕ']]){const e=el('div');textAt(e,'b',n);e.appendChild(document.createTextNode(t));stats.appendChild(e);}const box=document.getElementById('runHistory');box.replaceChildren();if(!save.history.length){textAt(box,'div','Пока нет записей. Новые вылазки будут сохраняться здесь.','ash-entry');return;}for(const row of save.history){const card=el('div','ash-entry'),map=MAPS.find(m=>m[0]===row.map);textAt(card,'strong','Волна '+(Number(row.wave)||1)+' · '+timeLabel(row.seconds));textAt(card,'p',(map?map[1]:'Карта')+' · '+(Number(row.kills)||0)+' врагов · '+(Number(row.score)||0)+' очков');textAt(card,'p','Навыки: '+(Array.isArray(row.skills)&&row.skills.length?row.skills.join(' · '):'без улучшений'));textAt(card,'p','Арсенал: '+(Array.isArray(row.weapons)?row.weapons.join(', '):'—'));box.appendChild(card);}};
+  function colorSafe(v,def='#65745d'){return /^#[0-9a-f]{6}$/i.test(v)?v:def;}
+  function figureSVG(){const l=look(),shirt=colorSafe(l.shirt),vest=colorSafe(l.vest),boots=colorSafe(l.boots),skin=colorSafe(l.skin),gun=colorSafe(l.gun);
+    const hat=l.hat==='none'?'':l.hat==='cowboy'?'<path d="M73 56Q110 12 147 56L158 62H62Z" fill="#806746"/>':l.hat==='crown'?'<path d="M75 48L78 25L96 42L110 18L125 42L143 25L145 48Z" fill="#d0aa54"/>':l.hat==='cap'?'<path d="M77 54Q76 20 110 22Q139 24 141 49L155 58H88Z" fill="'+shirt+'"/>':'<path d="M77 55Q71 17 111 18Q151 20 145 55L136 48H85Z" fill="'+vest+'" stroke="#b3bc99" stroke-width="2"/>';
+    const face=l.face==='mask'?'<path d="M83 64L137 64L130 85L110 93L90 85Z" fill="#202820"/>':l.face==='visor'||l.face==='shades'?'<rect x="83" y="52" width="54" height="16" rx="5" fill="#273c3b" stroke="#9ad0cb"/>':'<circle cx="96" cy="58" r="3" fill="#272b25"/><circle cx="124" cy="58" r="3" fill="#272b25"/>';
+    const back=l.back==='none'?'':l.back==='cape'?'<path d="M75 88L145 88L164 208H56Z" fill="#813d35"/>':l.back==='wings'?'<path d="M92 101L40 74L19 130L42 173L88 145M128 101L180 74L201 130L178 173L132 145" fill="#b9c6ba"/>':'<rect x="65" y="82" width="90" height="92" rx="14" fill="#4a5542" stroke="#9da78f"/>';
+    return '<svg viewBox="0 0 220 245" role="img" aria-label="Объёмный схематичный предпросмотр экипировки"><defs><linearGradient id="ashShade"><stop stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs><ellipse cx="110" cy="226" rx="64" ry="12" fill="#111a13" stroke="#778568"/>'+back+'<path d="M80 148L106 148L104 207L77 207Z M114 148H140L143 207H116Z" fill="'+shirt+'" stroke="#181e18" stroke-width="3"/><path d="M75 200H104V222H68L68 211Z M116 200H145L152 211V222H116Z" fill="'+boots+'" stroke="#151b17" stroke-width="3"/><path d="M68 92L87 99L79 147L64 172L49 161L59 116Z M152 92L133 99L141 147L156 172L171 161L161 116Z" fill="'+shirt+'" stroke="#202820" stroke-width="3"/><path d="M76 90L92 81H128L144 90L139 151H81Z" fill="'+shirt+'" stroke="#121813" stroke-width="3"/><path d="M83 95H137L132 146H88Z" fill="'+vest+'"/><path d="M87 105H106V125H87Z M114 105H133V125H114Z M93 131H127V143H93Z" fill="#202920" stroke="#a2af91"/><path d="M76 90L92 81H128L144 90L139 151H81Z" fill="url(#ashShade)"/><rect x="80" y="30" width="60" height="54" rx="23" fill="'+skin+'" stroke="#323b2f" stroke-width="2"/>'+face+hat+'<path d="M66 159L76 171L155 133L148 120Z" fill="'+gun+'" stroke="#232923" stroke-width="3"/><path d="M58 156L67 172L80 166L73 154Z M143 124L151 139L165 130L156 118Z" fill="'+skin+'"/></svg>';
+  }
+  const oldWardrobe=renderWardrobe;renderWardrobe=function(){oldWardrobe();const stage=document.getElementById('figureStage');stage.innerHTML=figureSVG();stage.style.setProperty('--turn',figureAngle+'deg');};
+  on('rotateFigure',()=>{figureAngle=figureAngle===0?32:figureAngle===32?-32:0;document.getElementById('figureStage').style.setProperty('--turn',figureAngle+'deg');});on('customizeBtn',()=>{renderWardrobe();show('wardrobe');});on('profileDroneBtn',()=>{renderHangar();show('hangar');});
+  const oldHangar=renderHangar;renderHangar=function(){oldHangar();const panel=document.getElementById('dronePanel'),d=save.drones[selected],stage=el('div','ash-stage');stage.style.height='165px';const col=colorSafe(d&&d.c,'#7f9d8b'),parts=d?cleanParts(d):{rotor:'standard',frame:'standard',core:'standard'},rotor=parts.rotor==='standard'?'#929b90':'#d9b677',core=parts.core==='standard'?'#839a80':'#a2e8a4',frame=parts.frame==='standard'?col:'#82938a';
+    stage.innerHTML='<svg viewBox="0 0 260 155" aria-label="Предпросмотр дрона"><ellipse cx="130" cy="135" rx="80" ry="12" fill="#101611"/><path d="M65 38L195 112M195 38L65 112" stroke="#111a18" stroke-width="15" stroke-linecap="round"/><path d="M65 38L195 112M195 38L65 112" stroke="'+frame+'" stroke-width="7"/>'+[[65,38],[195,38],[65,112],[195,112]].map(([x,y])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="31" ry="19" fill="#29352e" stroke="'+rotor+'" stroke-width="2"/><path d="M'+(x-22)+' '+(y+5)+'L'+(x+22)+' '+(y-5)+'" stroke="'+rotor+'" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#b8c5ac"/>').join('')+'<path d="M92 57L128 43L167 57V99L128 112L92 99Z" fill="'+frame+'" stroke="#101713" stroke-width="3"/><path d="M92 57L128 72L167 57L128 43Z" fill="'+col+'"/><circle cx="128" cy="84" r="7" fill="'+core+'"/><rect x="165" y="69" width="25" height="10" rx="3" fill="'+(d?colorSafe(GUNS[d.w].color):'#899d85')+'"/></svg>';panel.prepend(stage);if(!d)return;
+    const s=moduleStats(d),partBox=el('div','ash-droneparts');textAt(partBox,'b','МОДУЛИ И ХАРАКТЕРИСТИКИ');textAt(partBox,'p','Урон ×'+s.dmg.toFixed(2)+' · интервал ×'+s.cd.toFixed(2)+' · дальность ×'+s.range.toFixed(2),'ash-muted');
+    for(const [slot,name] of [['rotor','Пропеллеры'],['frame','Рама'],['core','Ядро']]){textAt(partBox,'b',name);const row=el('div','pick');partBox.appendChild(row);for(const key of ['standard',...save.modules.filter(k=>MODULES[k].slot===slot)])buttonAt(row,key==='standard'?'Стандарт':MODULES[key].name,()=>{parts[slot]=key;persist();renderHangar();},'chip'+(parts[slot]===key?' on':''));}textAt(partBox,'p','Детали выдаются в снабжении и боевом пропуске.','ash-muted');panel.appendChild(partBox);};
+  function crateArt(c){return '<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="72" rx="43" ry="7" fill="#0b110d"/><path d="M9 29L25 13H83L94 28V62L80 71H9Z" fill="#263128" stroke="'+c+'" stroke-width="2"/><path d="M9 29H80L94 28L83 13H25Z" fill="'+c+'" opacity=".65"/><path d="M80 29V71M9 45H80" stroke="'+c+'" stroke-width="2"/><rect x="35" y="38" width="19" height="13" rx="2" fill="'+c+'"/></svg>';}
+  function openSupply(k,buy){const c=CHESTS[k],notice=document.getElementById('chestNotice');if(!c)return;if(buy){if(save.coins<c.price){notice.textContent='Недостаточно монет.';return;}save.coins-=c.price;}else{if(!save.chestStock[k])return;save.chestStock[k]--;}const newItems=[];for(const key of c.items)if(grantModule(key,c.refund))newItems.push(MODULES[key].name);persist();renderShop();renderSupply();notice.textContent=newItems.length?'Получено: '+newItems.join(', '):'Все детали уже есть. Начислена компенсация монетами.';try{initAudio();playTone(330,660,.25,'sine',.09);}catch(e){}}
+  function renderSupply(){document.getElementById('chestCoins').textContent='БАЛАНС · '+save.coins+' монет';const box=document.getElementById('chestList');box.replaceChildren();for(const [key,c] of Object.entries(CHESTS)){const card=el('div','ash-entry ash-crate'),art=el('div');art.innerHTML=crateArt(c.color);card.appendChild(art);const body=el('div');textAt(body,'strong',c.name+' контейнер');textAt(body,'p',c.items.map(k=>MODULES[k].name).join(' + '));textAt(body,'p','На складе: '+save.chestStock[key]+' · дубликат: '+c.refund+' монет','ash-muted');buttonAt(body,'Открыть ('+save.chestStock[key]+')',()=>openSupply(key,false),'chip on').disabled=!save.chestStock[key];buttonAt(body,'Купить и открыть · '+c.price,()=>openSupply(key,true)).disabled=save.coins<c.price;card.appendChild(body);box.appendChild(card);}}
+  on('chestShopBtn',()=>{renderSupply();show('chestShop');});
+  function renderIndex(){const box=document.getElementById('zombieList');box.replaceChildren();for(const [key,name,w,c,desc] of CATALOG){const card=el('div','ash-entry ash-zombie'),art=el('div');art.innerHTML='<svg viewBox="0 0 64 74" aria-hidden="true"><rect x="1" y="1" width="62" height="72" rx="8" fill="#1b231d" stroke="'+c+'"/><ellipse cx="32" cy="65" rx="22" ry="5" fill="#101711"/><path d="M19 48H29L27 64H17Z M35 48H45L47 64H37Z" fill="#414b42"/><path d="M19 28L11 48L18 51L27 33M45 28L53 48L46 51L37 33" stroke="'+c+'" stroke-width="7"/><path d="M19 26H45L42 49H22Z" fill="'+c+'"/><rect x="20" y="8" width="24" height="24" rx="9" fill="#a5b28a"/><path d="M25 19H29M35 19H39" stroke="#32392e" stroke-width="3"/></svg>';card.appendChild(art);const body=el('div');textAt(body,'strong',name);textAt(body,'small','Волна '+w+'+ · '+(save.seen[key]?'ВСТРЕЧЕН':'НЕ ВСТРЕЧЕН'));textAt(body,'p',desc);card.appendChild(body);box.appendChild(card);}}
+  on('zombieIndexBtn',()=>{renderIndex();show('zombieIndex');});
+  const MAP_ART={city:'<path d="M0 28H115M0 64H115M38 0V88M80 0V88" stroke="#687066" stroke-width="10"/><path d="M8 5H29V20H8ZM49 7H70V19H49ZM88 4H110V21H88ZM7 39H28V55H7ZM49 39H70V54H49ZM88 40H109V55H88ZM8 75H29V87H8ZM49 75H71V87H49Z" fill="#444d46" stroke="#a0a18b"/>',base:'<rect x="8" y="9" width="99" height="70" rx="5" fill="#555b45" stroke="#9a9872" stroke-dasharray="5 3"/><path d="M15 19H48V34H15ZM65 19H99V34H65ZM15 48H51V65H15ZM67 48H99V65H67Z" fill="#8a765a" stroke="#c0ac81"/>',village:'<path d="M8 88Q58 22 107 0" stroke="#b6a37b" stroke-width="12"/><path d="M8 15L22 5L36 15V31H8ZM68 49L82 39L96 49V66H68Z" fill="#946752" stroke="#cfb596"/><g fill="#4e704e"><circle cx="15" cy="58" r="13"/><circle cx="37" cy="75" r="10"/><circle cx="80" cy="12" r="12"/><circle cx="103" cy="35" r="9"/></g>',arena:'<rect x="9" y="9" width="97" height="70" rx="8" fill="#6b695b" stroke="#c3b18a" stroke-width="2"/><circle cx="58" cy="44" r="25" fill="none" stroke="#c4b88e" stroke-dasharray="5 3"/><path d="M58 18V70M32 44H84" stroke="#d4c39d" opacity=".6"/>'};
+  renderMaps=function(){const box=document.getElementById('mapList');box.replaceChildren();for(const [id,name,info] of MAPS){const b=el('button','chip ash-map'+(save.map===id?' on':'')),art=el('div');art.innerHTML='<svg viewBox="0 0 115 88" aria-hidden="true"><rect width="115" height="88" fill="#344037"/>'+MAP_ART[id]+'</svg>';b.appendChild(art);const t=el('span');textAt(t,'b',name);textAt(t,'small',info+' · 3600 × 3600');textAt(t,'small',save.map===id?'ВЫБРАНА':'ВЫБРАТЬ');b.appendChild(t);b.addEventListener('click',()=>{save.map=id;persist();renderMaps();});box.appendChild(b);}};
+  document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('button'):null;if(!t||!t.closest('.overlay')||state==='playing')return;try{initAudio();playTone(290,220,.065,'sine',.035);}catch(err){}});
+  persist();
+
   menuReady = true;
   renderProfile();
   document.getElementById('bootNotice').hidden = true;
